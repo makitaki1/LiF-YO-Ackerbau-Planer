@@ -35,10 +35,8 @@
         display: flex; 
         gap: 6px; 
         align-items: center;
-        justify-content: flex-start;
         flex-wrap: nowrap;
     }
-    .settings-box-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
     .lang-btn {
         background: #1c1510;
         color: #9c8a75;
@@ -54,41 +52,18 @@
         white-space: nowrap;
     }
     #leap-btn {
-        min-width: 0;
+        min-width: 175px; 
         text-align: center;
-        font-size: 9px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
     }
     .lang-btn:hover { color: #e2d1b7; border-color: #cca464; }
     .lang-btn.active { color: #1c1510; background: #cca464; border-color: #e2d1b7; box-shadow: 0 0 6px #cca464; }
-    .settings-actions { display: flex; align-items: center; gap: 5px; }
-    .audio-toggle-btn { width: 25px; height: 23px; padding: 1px; line-height: 1; font-size: 15px; cursor: pointer; color: #cca464; background: #1c1510; border: 1px solid #544332; border-radius: 4px; }
-    .audio-toggle-btn.enabled { color: #2ecc71; border-color: #2ecc71; }
-    .audio-toggle-btn { position: relative; }
-    .audio-toggle-btn[data-tooltip]:hover::after, .audio-toggle-btn[data-tooltip]:focus-visible::after { content: attr(data-tooltip); position: absolute; z-index: 1000; right: 0; bottom: calc(100% + 5px); width: max-content; max-width: 260px; white-space: normal; padding: 6px 8px; border: 1px solid #cca464; border-radius: 4px; background: #110b08; color: #e2d1b7; font: 11px Georgia, serif; text-align: left; box-shadow: 0 3px 8px rgba(0,0,0,.7); pointer-events: none; }
-    .tutorial-row { display: flex; justify-content: center; margin-top: 5px; }
-    .tutorial-btn { padding: 3px 10px; color: #1c1510; background: #cca464; border: 1px solid #e2d1b7; border-radius: 4px; font: bold 11px Georgia, serif; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,.5); }
-    .tutorial-btn:hover { background: #e2d1b7; }
-    .tutorial-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(0,0,0,.78); box-sizing: border-box; }
-    .tutorial-overlay[hidden] { display: none; }
-    .tutorial-dialog { width: min(560px, 100%); max-height: 85vh; overflow-y: auto; padding: 18px 20px; color: #e2d1b7; background: #1c1510; border: 2px solid #80613d; border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,.8); text-align: left; }
-    .tutorial-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; border-bottom: 1px solid #544332; }
-    .tutorial-dialog-header h2 { margin: 0 0 10px; color: #cca464; font-size: 19px; }
-    .tutorial-close-x { color: #e2d1b7; background: transparent; border: 1px solid #544332; border-radius: 4px; font-size: 20px; cursor: pointer; }
-    .tutorial-item { margin: 12px 0; }
-    .tutorial-item h3 { margin: 0 0 3px; color: #cca464; font-size: 14px; }
-    .tutorial-item p { margin: 0; font-size: 13px; line-height: 1.45; }
-    .tutorial-dialog-footer { display: flex; justify-content: flex-end; margin-top: 16px; }
 
     /* 🏛️ TOP-DASHBOARD-BAR (BOX 1 - 4 NEBENEINANDER) */
     .top-dashboard-bar {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 10px;
-        width: calc(100% - 20px);
-        max-width: none;
-        box-sizing: border-box;
+        max-width: 100%;
         margin: 0 auto 20px auto;
     }
     .dashboard-box {
@@ -113,6 +88,8 @@
         letter-spacing: 0.5px;
         margin-bottom: 3px;
     }
+
+    #box-1-echtzeit, #box-1-echtzeit * { color: #cca464 !important; }
     
     .dashboard-clock {
         font-size: 13px !important;
@@ -130,8 +107,7 @@
         border: 1px solid #423326;
         padding: 2px 8px;
         border-radius: 3px;
-        width: 50%;
-        margin-top: -4px;
+        width: 100%;
         justify-content: space-between;
         box-sizing: border-box;
     }
@@ -151,13 +127,8 @@
     }
     .adjust-btn:hover { background: #cca464; color: #1c1510; border-color: #e2d1b7; }
 
-    .adjust-value-text { font-size: 11px; color: #e2d1b7; font-weight: bold; white-space: nowrap; }
-    .manual-align-row { display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
-    .server-time-block { display: flex; align-items: center; justify-content: center; gap: 14px; white-space: nowrap; }
-    .server-time-title { display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
-    .server-time-title { font-size: 11px; color: #cca464; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
-    .realtime-heading { display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
-    .realtime-heading > span:first-child { display: inline; margin: 0; font-size: 9px; color: #cca464; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+    .adjust-value-text { font-size: 11px; color: #e2d1b7; font-weight: bold; }
+    .manual-align-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
     .seed-grid { 
         display: flex; 
         gap: 4px; 
@@ -170,18 +141,14 @@
     }
     .seed-btn:hover { border-color: #cca464; background: #3a2e1d; }
     .seed-btn.active { background: #cca464; color: #1c1510; font-weight: bold; border-color: #fff; }
-    .custom-name-field { display: flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 10px; color: #cca464; font-weight: bold; }
-    #custom-name-input { width: 115px; padding: 4px 5px; font: 11px 'Georgia', serif; color: #e2d1b7; background: #110b08; border: 1px solid #544332; border-radius: 3px; }
 
     /* 📅 KALENDER DES JAHRES */
     .dashboard-grid {
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(3, 340px);
         grid-gap: 15px;
-        width: calc(100% - 20px);
-        max-width: none;
-        padding: 0;
-        box-sizing: border-box;
+        justify-content: center;
+        max-width: 1100px;
         margin: 20px auto 20px auto;
     }
     .month-box { 
@@ -191,13 +158,13 @@
         border-radius: 6px; 
         padding: 12px 15px; 
     }
-    .month-title { font-size: 19px; font-weight: bold; margin-bottom: 10px; color: #cca464; text-shadow: 1px 1px 2px #000; text-align: center; }
+    .month-title { font-size: 18px; font-weight: bold; margin-bottom: 10px; color: #cca464; text-shadow: 1px 1px 2px #000; text-align: center; }
     .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .day-header { font-size: 12px; color: #888; font-weight: bold; text-align: center; padding-bottom: 5px; border-bottom: 1px solid #423326; margin-bottom: 4px; }
+    .day-header { font-size: 11px; color: #888; font-weight: bold; text-align: center; padding-bottom: 5px; border-bottom: 1px solid #423326; margin-bottom: 4px; }
     
     .day { 
-        width: 100%; 
-        aspect-ratio: 1;
+        width: 38px; 
+        height: 38px; 
         background: #2b2119 !important; 
         border: 1px solid #423326 !important;
         border-radius: 4px; 
@@ -212,9 +179,9 @@
     .day.harvest-active { border: 2px solid #2ecc71 !important; box-shadow: 0 0 10px #2ecc71; background: #1a3c25 !important; z-index: 5; }
     .day.harvest-dead { border: 2px solid #ff4757 !important; box-shadow: 0 0 6px rgba(255,71,87,0.4); background: #2a080c !important; opacity: 0.6; z-index: 5; }
     
-    .day-num { position: absolute; top: 3px; left: 4px; font-size: 14px; font-weight: bold; color: #e2d1b7; }
-    .weather-corner-icon { position: absolute; top: auto; right: 4px; bottom: 6px; font-size: 12px; font-weight: normal; line-height: 1; }
-    
+    .day-num { position: absolute; bottom: 2px; left: 4px; font-size: 11px; font-weight: bold; color: #e2d1b7; }
+    .weather-corner-icon { position: absolute; top: 2px; right: 4px; font-size: 12px; font-weight: normal; line-height: 1; }
+
     .ico-S { color: #f1c40f; text-shadow: 0 0 4px rgba(241,196,15,0.4); } 
     .ico-B { color: #ffffff; opacity: 0.8; } 
     .ico-R { color: #3498db; text-shadow: 0 0 6px rgba(52,152,219,0.6); } 
@@ -222,8 +189,8 @@
 
     /* 📊 BOX 5: DETAILS-TABELLE */
     .table-container {
-        width: calc(100% - 20px);
-        max-width: none;
+        width: 100%;
+        max-width: 100%;
         margin: 20px auto 20px auto;
         background: #1c1510;
         border: 1px solid #544332;
@@ -241,46 +208,25 @@
         padding-bottom: 6px;
         margin-bottom: 8px;
     }
-    .table-title { font-size: 12px; color: #cca464; font-weight: bold; text-transform: uppercase; font-family: 'Georgia', serif; }
+    .table-title { font-size: 13px; color: #cca464; font-weight: bold; font-family: 'Georgia', serif; }
     .action-save-btn {
         background: #27ae60; color: #fff; border: 1px solid #218c4e; padding: 4px 12px;
         font-size: 11px; font-weight: bold; border-radius: 3px; cursor: pointer; font-family: 'Georgia', serif;
     }
     .action-save-btn:hover { background: #2ecc71; }
     .action-save-btn:disabled { background: #444; border-color: #555; color: #888; cursor: not-allowed; }
-    .detail-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .detail-table { width: 100%; border-collapse: collapse; font-size: 11px; }
     .detail-table th, .detail-table td { padding: 6px 8px; border: 1px solid #423326; text-align: left; vertical-align: middle; }
-    .detail-table th { background: #110b08; color: #cca464; font-weight: bold; font-size: 10px; text-transform: uppercase; }
+    .detail-table th { background: #110b08; color: #cca464; font-weight: bold; font-size: 11px; }
     .detail-table tbody tr { cursor: pointer; background: #2b2119; }
     .detail-table tbody tr:hover { background: #3a2e1d; }
     .detail-table tbody tr.active-row { background: #1d3524; border: 2px solid #27ae60; }
-    .detail-table tbody tr.harvest-time-reached, .detail-table tbody tr.harvest-time-reached:hover { background: #49302e !important; }
-    .plan-crop-name { display: block; margin-top: 2px; font-size: 10px; color: #b49b7a; font-weight: normal; }
     .delete-x-btn { background: transparent; color: #ff4757; border: none; cursor: pointer; font-weight: bold; font-size: 12px; }
     .delete-x-btn:hover { transform: scale(1.2); }
 
-    .sub-ingame-date { font-size: 12px; color: #cca464; margin-top: 2px; }
-    .shifted-planting-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 5px; font-size: 11px; }
-    #shifted-planting-time { max-width: 190px; padding: 3px 5px; font: 11px monospace; color: #cca464; background: #110b08; border: 1px solid #423326; border-radius: 2px; }
-    .plant-time-picker-btn { padding: 2px 6px; font-size: 14px; line-height: 1; cursor: pointer; color: #cca464; background: #110b08; border: 1px solid #423326; border-radius: 3px; }
-    .plant-time-picker-btn:hover { background: #2b2119; }
-    .site-footer { margin: 24px auto 12px; padding: 10px; text-align: center; color: #9a8060; font-size: 11px; }
-    .site-footer a { color: #cca464; text-decoration: none; }
-    .site-footer a:hover { text-decoration: underline; }
+    .sub-ingame-date { font-size: 10px; color: #cca464; margin-top: 2px; }
 
-    @media (max-width: 1400px) {
-        .top-dashboard-bar { grid-template-columns: repeat(2, 1fr); }
-        .dashboard-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    @media (max-width: 1100px) {
-        .top-dashboard-bar { grid-template-columns: repeat(2, 1fr); }
-        .dashboard-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 700px) {
-        .top-dashboard-bar { grid-template-columns: 1fr; }
-        .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 440px) { .dashboard-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1100px) { .top-dashboard-bar { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
 <body>
@@ -293,16 +239,8 @@
     <div class="top-dashboard-bar">
         <!-- BOX 1 -->
         <div class="dashboard-box" id="box-1-echtzeit">
-            <div class="realtime-heading">
-                <span id="lbl-realtime-title">Echtzeit (Computer) <span id="realtime-clock" class="dashboard-clock">-</span></span>
-                <span id="realtime-date-line" style="font-size: 11px; color: #e2d1b7; font-weight: bold;">-</span>
-            </div>
-            <div class="tutorial-row"><button type="button" class="tutorial-btn" id="tutorial-button" onclick="openTutorial()">Tutorial</button></div>
-            <div class="shifted-planting-row">
-                <label id="lbl-shifted-planting-time" for="shifted-planting-time">Versetzte Pflanzzeit:</label>
-                <input id="shifted-planting-time" type="datetime-local" step="60" onchange="saveShiftedPlantTime()">
-                <button type="button" id="open-shifted-picker" class="plant-time-picker-btn" aria-label="Kalender und Uhrzeit öffnen" title="Kalender und Uhrzeit öffnen" onclick="openShiftedPlantPicker()">📅</button>
-            </div>
+            <span id="lbl-realtime-title">Echtzeit (Computer) <span id="realtime-clock" class="dashboard-clock">-</span></span>
+            <div id="realtime-date-line" style="font-size: 11px; color: #e2d1b7; margin-top: 3px; font-weight: bold;">-</div>
         </div>
         <!-- BOX 2 -->
         <div class="dashboard-box" id="box-2-tageslaenge">
@@ -315,23 +253,16 @@
         </div>
         <!-- BOX 3 -->
         <div class="dashboard-box" id="box-3-korrektur">
-            <div class="server-time-block">
-            <div class="server-time-title"><span id="lbl-box3-title">Serverzeit (Ingame)</span><span id="live-ingametime" class="dashboard-clock">-</span></div>
-            <div class="manual-align-row" style="width: auto; margin-top: 0; gap: 4px;">
-                <span id="adjust-label" style="font-size: 12px; color: #888; white-space: nowrap;">Manuelle Zeit:</span>
-                <select id="sync-hour" onchange="syncWithDropdowns()" style="padding: 3px; font-size: 12px; font-family: monospace; background: #110b08; color: #cca464; border: 1px solid #423326; border-radius: 2px; text-align: center; width: 45px;">
-                </select>
-                <span style="font-size: 12px; font-weight: bold; color: #cca464;">:</span>
-                <select id="sync-minute" onchange="syncWithDropdowns()" style="padding: 3px; font-size: 12px; font-family: monospace; background: #110b08; color: #cca464; border: 1px solid #423326; border-radius: 2px; text-align: center; width: 45px;">
-                </select>
-            </div>
+            <span><span id="lbl-box3-title">Serverzeit (Ingame)</span> <span id="live-ingametime" class="dashboard-clock">-</span></span>
+            <div class="manual-align-row" style="width: 100%; margin-top: 4px; gap: 4px;">
+                <input type="url" id="livemap-url-input" placeholder="Livemap-Link einfügen..." style="flex: 1; padding: 3px 6px; font-size: 11px; background: #110b08; color: #e2d1b7; border: 1px solid #423326; border-radius: 2px;">
+                <button type="button" class="adjust-btn" onclick="openLivemapUrl()" title="Livemap öffnen" style="width: auto; padding: 0 8px; font-size: 11px;">🗺️</button>
             </div>
         </div>
 
-        <!-- BOX 4 (SPRACHE & SCHALTJAHR) -->
-        <div class="dashboard-box" id="box-4-einstellungen" style="min-height: 58px; justify-content: center; gap: 4px;">
-            <div class="settings-box-row">
-            <div class="lang-switcher" style="justify-content: flex-start; width: auto;">
+        <!-- BOX 4 (SPRACHE) -->
+        <div class="dashboard-box" id="box-4-einstellungen" style="min-height: 58px; justify-content: center;">
+            <div class="lang-switcher" style="justify-content: center; width: 100%;">
                 <button class="lang-btn" id="lang-de" onclick="changeLanguage('de')">DE</button>
                 <button class="lang-btn" id="lang-en" onclick="changeLanguage('en')">EN</button>
                 <button class="lang-btn" id="lang-ru" onclick="changeLanguage('ru')">RU</button>
@@ -339,26 +270,10 @@
                 <button class="lang-btn" id="lang-fr" onclick="changeLanguage('fr')">FR</button>
                 <button class="lang-btn" id="lang-zh" onclick="changeLanguage('zh')">ZH</button>
             </div>
-            <div class="settings-actions">
-                <button class="audio-toggle-btn" id="audio-toggle-btn" type="button" onclick="toggleHarvestSound()" aria-label="Sound aus" title="Sound aus">&#128263;</button>
-                <button class="lang-btn" id="leap-btn" onclick="toggleLeapYear()" style="width: auto; min-width: 0; margin: 0; padding: 3px 7px;">Schaltjahr</button>
-            </div>
-            </div>
         </div>
     </div>
 
     <!-- 📊 BOX 5: DETAILS-TABELLE ÜBER DEN MONATEN -->
-    <div class="tutorial-overlay" id="tutorial-overlay" hidden onclick="closeTutorialFromBackdrop(event)">
-        <section class="tutorial-dialog" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
-            <div class="tutorial-dialog-header"><h2 id="tutorial-title">Tutorial</h2><button class="tutorial-close-x" type="button" aria-label="Close" onclick="closeTutorial()">&times;</button></div>
-            <div class="tutorial-item"><h3 id="tutorial-seed-title"></h3><p id="tutorial-seed-text"></p></div>
-            <div class="tutorial-item"><h3 id="tutorial-shift-title"></h3><p id="tutorial-shift-text"></p></div>
-            <div class="tutorial-item"><h3 id="tutorial-daylength-title"></h3><p id="tutorial-daylength-text"></p></div>
-            <div class="tutorial-item"><h3 id="tutorial-calendar-title"></h3><p id="tutorial-calendar-text"></p></div>
-            <div class="tutorial-dialog-footer"><button class="action-save-btn" id="tutorial-close-button" type="button" onclick="closeTutorial()">Schließen</button></div>
-        </section>
-    </div>
-
     <div class="table-container">
         <div class="table-title-row" style="flex-wrap: wrap; gap: 10px;">
             <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
@@ -367,7 +282,6 @@
                     <div class="table-title" id="lbl-box5-title">Ernte-Planer</div>
                 </div>
                 <div class="seed-grid" id="seed-buttons-container"></div>
-                <label class="custom-name-field" for="custom-name-input"><span id="custom-name-label">Custom Name:</span><input id="custom-name-input" type="text" maxlength="40" autocomplete="off"></label>
             </div>
             <button class="action-save-btn" id="main-save-btn" onclick="saveCurrentPlan()" disabled>Planung Speichern</button>
         </div>
@@ -377,12 +291,11 @@
                 <thead>
                     <tr>
                         <th id="th-crop">Saatgut</th>
-                        <th id="th-name">Servername</th>
-                        <th id="th-planted-day">Aussaat im Spiel</th>                   
-                        <th id="th-w8">8. Wetterwechsel / 1. Ernte</th>
-                        <th id="th-w9">9. Wetterwechsel / 2. Ernte</th>
-                        <th id="th-w10">10. Wetterwechsel / 3. Ernte</th>
-                        <th id="th-w11" style="color: #ff4757;">11. Wetterwechsel VERDORRT</th>
+                        <th id="th-planted-day">Aussaat im Spiel Tag</th>                   
+                        <th id="th-w8">8. Wetterwechsel / Ernte1</th>
+                        <th id="th-w9">9. Wetterwechsel / Ernte2</th>
+                        <th id="th-w10">10. Wetterwechsel / Ernte3</th>
+                        <th id="th-w11" style="color: #ff4757;">11. Wetterwechsel / Verdorrt</th>
                         <th style="text-align: center; width: 30px;" id="th-action">Aktion</th>
                     </tr>
                 </thead>
@@ -432,23 +345,7 @@
             fr: "Life is Feudal Planificateur de Récolte ( Calendrier Annuel Météo / Agriculture + Année Bissextile )", 
             zh: "Life is Feudal 收获计划器 ( 年度天气 / 农耕日历 + 闰年 )"
         },
-        manualLabel: { de: "Manuelle Zeit:", en: "Manual time:", ru: "\u0420\u0443\u0447\u043d\u043e\u0435 \u0432\u0440\u0435\u043c\u044f:", es: "Hora manual:", fr: "Heure manuelle :", zh: "\u624b\u52a8\u65f6\u95f4：" },
-        customNameLabel: { de: "Custom Name:", en: "Custom Name:", ru: "\u0418\u043c\u044f \u0441\u0435\u0440\u0432\u0435\u0440\u0430:", es: "Nombre personalizado:", fr: "Nom personnalis\u00e9 :", zh: "\u81ea\u5b9a\u4e49\u540d\u79f0:" },
-        audioOnLabel: { de: "Sound an", en: "Sound on", ru: "\u0417\u0432\u0443\u043a \u0432\u043a\u043b.", es: "Sonido activado", fr: "Son activ\u00e9", zh: "\u5f00\u542f\u58f0\u97f3" },
-        audioOffLabel: { de: "Sound aus", en: "Sound off", ru: "\u0417\u0432\u0443\u043a \u0432\u044b\u043a\u043b.", es: "Sonido desactivado", fr: "Son d\u00e9sactiv\u00e9", zh: "\u5173\u95ed\u58f0\u97f3" },
-        audioTooltip: { de: "Wenn aktiviert, wird bei Erreichen einer Erntezeit ein Windows-Signalton abgespielt.", en: "When enabled, a Windows alert sound plays when a harvest time is reached.", ru: "Если звук включён, при наступлении времени сбора урожая прозвучит системный сигнал Windows.", es: "Si está activado, sonará una alerta de Windows al llegar la hora de la cosecha.", fr: "Si le son est activé, un signal Windows retentit lorsqu’une récolte est prête.", zh: "启用后，到达收获时间时会播放 Windows 提示音。" },
-        tutorial: {
-            title: { de: "Tutorial", en: "Tutorial", ru: "\u0418\u043d\u0441\u0442\u0440\u0443\u043a\u0446\u0438\u044f", es: "Tutorial", fr: "Tutoriel", zh: "\u4f7f\u7528\u8bf4\u660e" },
-            seedTitle: { de: "Saatgut auswählen", en: "Choose a seed", ru: "\u0412\u044b\u0431\u043e\u0440 \u0441\u0435\u043c\u044f\u043d", es: "Elegir semilla", fr: "Choisir une graine", zh: "\u9009\u62e9\u79cd\u5b50" },
-            seedText: { de: "Wähle oben das Saatgut, das du im Spiel anpflanzen möchtest.", en: "Choose above the seed you want to plant in the game.", ru: "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u044b\u0448\u0435 \u0441\u0435\u043c\u0435\u043d\u0430, \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0431\u0443\u0434\u0435\u0442\u0435 \u0441\u0430\u0436\u0430\u0442\u044c.", es: "Elige arriba la semilla que vas a plantar en el juego.", fr: "Choisissez ci-dessus la graine que vous souhaitez planter dans le jeu.", zh: "\u5728\u4e0a\u65b9\u9009\u62e9\u8981\u5728\u6e38\u620f\u4e2d\u79cd\u690d\u7684\u79cd\u5b50\u3002" },
-            shiftTitle: { de: "Versetzte Pflanzzeit", en: "Backdated planting time", ru: "\u0412\u0440\u0435\u043c\u044f \u043f\u043e\u0437\u0434\u043d\u0435\u0439 \u0437\u0430\u043f\u0438\u0441\u0438 \u043f\u043e\u0441\u0430\u0434\u043a\u0438", es: "Hora de siembra retroactiva", fr: "Heure de plantation antérieure", zh: "\u8865\u5f55\u79cd\u690d\u65f6\u95f4" },
-            shiftText: { de: "Nutze das Feld, um eine bereits erfolgte Aussaat mit Datum und Uhrzeit nachzutragen. Diese Echtzeit ersetzt dann den aktuellen Zeitpunkt für die Ernteberechnung.", en: "Use this field to record a planting that already happened, with its date and time. This time replaces the current time for harvest calculations.", ru: "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0434\u0430\u0442\u0443 \u0438 \u0432\u0440\u0435\u043c\u044f \u0443\u0436\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u0432\u0448\u0435\u0439\u0441\u044f \u043f\u043e\u0441\u0430\u0434\u043a\u0438. \u042d\u0442\u043e \u0432\u0440\u0435\u043c\u044f \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u0432\u043c\u0435\u0441\u0442\u043e \u0442\u0435\u043a\u0443\u0449\u0435\u0433\u043e \u0434\u043b\u044f \u0440\u0430\u0441\u0447\u0451\u0442\u0430 \u0443\u0440\u043e\u0436\u0430\u044f.", es: "Registra aquí una siembra anterior con su fecha y hora. Esa hora sustituye a la actual para calcular la cosecha.", fr: "Notez ici une plantation déjà effectuée avec sa date et son heure. Cette heure remplace l’heure actuelle pour calculer la récolte.", zh: "\u7528\u6b64\u5b57\u6bb5\u8865\u5f55\u5df2\u7ecf\u5b8c\u6210\u7684\u79cd\u690d\u65e5\u671f\u548c\u65f6\u95f4\u3002\u8ba1\u7b97\u6536\u83b7\u65f6\u4f1a\u7528\u8be5\u65f6\u95f4\u4ee3\u66ff\u5f53\u524d\u65f6\u95f4\u3002" },
-            daylengthTitle: { de: "Server-Tageslänge", en: "Server day length", ru: "\u0414\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0438\u0433\u0440\u043e\u0432\u043e\u0433\u043e \u0434\u043d\u044f", es: "Duración del día del servidor", fr: "Durée du jour du serveur", zh: "\u670d\u0432\u52a1\u5668\u65e5\u957f" },
-            daylengthText: { de: "Legt fest, wie viele Echtzeitstunden ein Ingame-Tag mit Tag- und Nachtwechsel dauert.", en: "Sets how many real-time hours one in-game day/night cycle lasts.", ru: "\u0417\u0430\u0434\u0430\u0451\u0442, \u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0447\u0430\u0441\u043e\u0432 \u0440\u0435\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u0434\u043b\u0438\u0442\u0441\u044f \u0438\u0433\u0440\u043e\u0432\u043e\u0439 \u0434\u0435\u043d\u044c \u0441 \u0446\u0438\u043a\u043b\u043e\u043c \u0434\u043d\u044f \u0438 \u043d\u043e\u0447\u0438.", es: "Indica cuántas horas reales dura un día del juego, incluido el ciclo de día y noche.", fr: "Indique combien d’heures réelles dure une journée en jeu, avec le cycle jour et nuit.", zh: "\u8bbe\u7f6e\u4e00\u4e2a\u6e38\u620f\u65e5\u591c\u5468\u671f\u7b49\u4e8e\u591a\u5c11\u5c0f\u65f6\u7684\u73b0\u5b9e\u65f6\u95f4\u3002" },
-            calendarTitle: { de: "Kalender", en: "Calendar", ru: "\u041a\u0430\u043b\u0435\u043d\u0434\u0430\u0440\u044c", es: "Calendario", fr: "Calendrier", zh: "\u65e5\u5386" },
-            calendarText: { de: "Hier wählt man den Tag aus, an dem ich im Spiel etwas anpflanze.", en: "Select here the in-game day when you plant something.", ru: "\u0417\u0434\u0435\u0441\u044c \u0432\u044b\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044f \u0438\u0433\u0440\u043e\u0432\u043e\u0439 \u0434\u0435\u043d\u044c, \u043a\u043e\u0433\u0434\u0430 \u0432\u044b \u0447\u0442\u043e-\u0442\u043e \u0441\u0430\u0436\u0430\u0435\u0442\u0435.", es: "Aquí eliges el día del juego en que plantas algo.", fr: "Choisissez ici le jour en jeu où vous plantez.", zh: "\u5728\u6b64\u9009\u62e9\u5728\u6e38\u620f\u4e2d\u79cd\u690d\u7684\u65e5\u5b50\u3002" },
-            close: { de: "Schließen", en: "Close", ru: "\u0417\u0430\u043a\u0440\u044b\u0442\u044c", es: "Cerrar", fr: "Fermer", zh: "\u5173\u95ed" }
-        },
+        manualLabel: { de: "// Manuell", en: "// Manual", ru: "// Вручную", es: "// Manual", fr: "// Manuel", zh: "// 手动" },
         leapBtn: { de: "Schaltjahr", en: "Leap Year", ru: "Високосный год", es: "Año Bisiesto", fr: "Année Bissextile", zh: "闰年" },
         weekdays: {
             de: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], en: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"],
@@ -456,23 +353,22 @@
             fr: ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"], zh: ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
         },
         box1Title: { de: "Echtzeit (Computer)", en: "Real Time (PC)", ru: "Время (ПК)", es: "Tiempo Real (PC)", fr: "Temps Réel (PC)", zh: "本地时间 (电脑)" },
-        shiftedPlantingLabel: { de: "Versetzte Pflanzzeit:", en: "Backdated planting time:", ru: "\u0412\u0440\u0435\u043c\u044f \u043f\u043e\u0441\u0430\u0434\u043a\u0438 \u0437\u0430\u0434\u043d\u0438\u043c \u0447\u0438\u0441\u043b\u043e:", es: "Hora de siembra retroactiva:", fr: "Heure de plantation antérieure :", zh: "\u8865\u5f55\u79cd\u690d\u65f6\u95f4：" },
-        openPickerLabel: { de: "Kalender und Uhrzeit öffnen", en: "Open calendar and time picker", ru: "\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0432\u044b\u0431\u043e\u0440 \u0434\u0430\u0442\u044b \u0438 \u0432\u0440\u0435\u043c\u0435\u043d\u0438", es: "Abrir selector de fecha y hora", fr: "Ouvrir le calendrier et l’heure", zh: "\u6253\u5f00\u65e5\u671f\u548c\u65f6\u95f4\u9009\u62e9\u5668" },
-        ingamePrefix: { de: "Ingame:", en: "In-game:", ru: "\u0412 \u0438\u0433\u0440\u0435:", es: "En el juego:", fr: "En jeu :", zh: "\u6e38\u620f\u5185：" },
-        realTimePrefix: { de: "Echtzeit:", en: "Real time:", ru: "\u0420\u0435\u0430\u043b\u044c\u043d\u043e\u0435 \u0432\u0440\u0435\u043c\u044f:", es: "Hora real:", fr: "Heure réelle :", zh: "\u73b0\u5b9e\u65f6\u95f4：" },
         box2Title: { de: "Server-Tageslänge", en: "Server Day Length", ru: "Длительность дня", es: "Duración del Día", fr: "Durée du Jour", zh: "服务器日长" },
         dayUnit: { de: "Stunden = 1 Tag", en: "Hours = 1 Day", ru: "ч. = 1 День", es: "Horas = 1 Día", fr: "Heures = 1 Jour", zh: "小时 = 1 天" },
         box3Title: { de: "Serverzeit (Ingame)", en: "Server Time (Ingame)", ru: "Время на сервере", es: "Hora del Servidor", fr: "Heure du Serveur", zh: "游戏内时间" },
+        livemapPlaceholder: { de: "Livemap-Link einfügen...", en: "Paste livemap link...", ru: "Вставьте ссылку на карту...", es: "Pegar enlace del mapa...", fr: "Coller le lien de la carte...", zh: "粘贴实时地图链接..." },
+        livemapOpenTitle: { de: "Livemap öffnen", en: "Open Livemap", ru: "Открыть карту", es: "Abrir mapa", fr: "Ouvrir la carte", zh: "打开实时地图" },
+        livemapEmptyAlert: { de: "Bitte zuerst den Livemap-Link in das Feld einfügen!", en: "Please paste the livemap link into the field first!", ru: "Сначала вставьте ссылку на карту в поле!", es: "¡Por favor, pega primero el enlace del mapa!", fr: "Veuillez d'abord coller le lien de la carte !", zh: "请先在输入框中粘贴实时地图链接！" },
+        leapBtn: { de: "Schaltjahr", en: "Leap Year", ru: "Високосн. год", es: "Año Bisiesto", fr: "Année Bissextile", zh: "闰年" },
         box5Title: { de: "Ernte-Planer", en: "Harvest Planner", ru: "Планировщик урожая", es: "Planificador de Cosecha", fr: "Planificateur de Récolte", zh: "收获计划器" },
         saveBtn: { de: "Planung Speichern", en: "Save Plan", ru: "Сохранить", es: "Guardar Plan", fr: "Sauvegarder", zh: "保存耕作计划" },
         noEntries: { de: "Keine gespeicherten Aussaten vorhanden", en: "No saved plantings available", ru: "Нет сохраненных записей", es: "No hay cultivos guardados", fr: "Aucun enregistrement", zh: "暂无记录" },
         thCrop: { de: "Saatgut", en: "Crop", ru: "Семена", es: "Semilla", fr: "Graine", zh: "作物" },
-        thName: { de: "Servername", en: "Server Name", ru: "Имя сервера", es: "Nombre del servidor", fr: "Nom du serveur", zh: "服务器名称" },
-        thPlantedDay: { de: "Aussaat im Spiel", en: "Plant Day (Ingame)", ru: "День посева", es: "Día de Siembra", fr: "Jour Semis", zh: "游戏内播种日" },
-        thW8: { de: "8. Wetterwechsel / 1. Ernte", en: "8th Weather Change / Harvest 1", ru: "8-я смена погоды / Урожай 1", es: "8º Cambio de Clima / Cosecha 1", fr: "8ème Changement Météo / Récolte 1", zh: "第8次天气 change / 收成 1" },
-        thW9: { de: "9. Wetterwechsel / 2. Ernte", en: "9th Weather Change / Harvest 2", ru: "9-я смена погоды / Урожай 2", es: "9º Cambio de Clima / Cosecha 2", fr: "9ème Changement Météo / Récolte 2", zh: "第9次天气 change / 收成 2" },
-        thW10: { de: "10. Wetterwechsel / 3. Ernte", en: "10th Weather Change / Harvest 3", ru: "10-я смена погоды / Урожай 3", es: "10º Cambio de Clima / Cosecha 3", fr: "10ème Changement Météo / Récolte 3", zh: "第10次天气 change / 收成 3" },
-        thW11: { de: "11. Wetterwechsel VERDORRT", en: "11th Weather Change / Withered", ru: "11-я смена погоды / Засохло", es: "11º Cambio de Clima / Marchito", fr: "11ème Changement Météo / Flétri", zh: "第11次天气 change / 枯萎 💀" },
+        thPlantedDay: { de: "Aussaat im Spiel Tag", en: "Plant Day (Ingame)", ru: "День посева", es: "Día de Siembra", fr: "Jour Semis", zh: "游戏内播种日" },
+        thW8: { de: "8. Wetterwechsel / Ernte1", en: "8th Weather Change / Harvest 1", ru: "8-я смена погоды / Урожай 1", es: "8º Cambio de Clima / Cosecha 1", fr: "8ème Changement Météo / Récolte 1", zh: "第8次天气变化 / 收成 1" },
+        thW9: { de: "9. Wetterwechsel / Ernte2", en: "9th Weather Change / Harvest 2", ru: "9-я смена погоды / Урожай 2", es: "9º Cambio de Clima / Cosecha 2", fr: "9ème Changement Météo / Récolte 2", zh: "第9次天气变化 / 收成 2" },
+        thW10: { de: "10. Wetterwechsel / Ernte3", en: "10th Weather Change / Harvest 3", ru: "10-я смена погоды / Урожай 3", es: "10º Cambio de Clima / Cosecha 3", fr: "10ème Changement Météo / Récolte 3", zh: "第10次天气变化 / 收成 3" },
+        thW11: { de: "11. Wetterwechsel / Verdorrt", en: "11th Weather Change / Withered", ru: "11-я смена погоды / Засохло", es: "11º Cambio de Clima / Marchito", fr: "11ème Changement Météo / Flétri", zh: "第11次天气变化 / 枯萎 💀" },
         thAction: { de: "Aktion", en: "Action", ru: "Действие", es: "Acción", fr: "Action", zh: "操作" },
         regioBonus: { de: " (Regio-Bonus)", en: " (Regio Bonus)", ru: " (Регио-Бонус)", es: " (Bono Regio)", fr: " (Bonus Régio)", zh: " (区域特产加成)" },
         crops: {
@@ -514,9 +410,6 @@
     let manualGameMinutesOffset = parseFloat(localStorage.getItem('lif_cal_game_minutes_offset')) || 0;
     let savedPlans = JSON.parse(localStorage.getItem('lif_cal_saved_plans')) || [];
     let activeViewId = null;
-    let soundEnabled = localStorage.getItem('lif_cal_sound_enabled') === 'true';
-    let harvestAudioContext = null;
-    let lastHarvestAlertCheck = Date.now();
 
     function generateLeapWeatherArray() {
         leapWeather = [];
@@ -533,29 +426,21 @@
         const activeBtn = document.getElementById('lang-' + lang);
         if (activeBtn) activeBtn.classList.add('active');
         
-        document.getElementById('main-title').innerHTML = `${translations.title[lang]} <span style="font-size: 12px; font-family: monospace; color: #cca464; background: #1c1510; border: 1px solid #544332; padding: 2px 6px; border-radius: 3px; vertical-align: middle; margin-left: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.5);">v2.0</span>`;
+        document.getElementById('main-title').innerHTML = `${translations.title[lang]} <span style="font-size: 12px; font-family: monospace; color: #cca464; background: #1c1510; border: 1px solid #544332; padding: 2px 6px; border-radius: 3px; vertical-align: middle; margin-left: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.5);">v3.0</span>`;
         
         const b1Title = document.getElementById('lbl-realtime-title');
         if (b1Title) b1Title.innerHTML = `${translations.box1Title[lang]} <span id="realtime-clock" class="dashboard-clock">-</span>`;
-        const shiftedPlantingLabel = document.getElementById('lbl-shifted-planting-time');
-        if (shiftedPlantingLabel) shiftedPlantingLabel.innerText = translations.shiftedPlantingLabel[lang];
-        const shiftedPickerButton = document.getElementById('open-shifted-picker');
-        if (shiftedPickerButton) {
-            shiftedPickerButton.title = translations.openPickerLabel[lang];
-            shiftedPickerButton.setAttribute('aria-label', translations.openPickerLabel[lang]);
-        }
-        const siteFooter = document.getElementById('site-footer');
-        if (siteFooter) siteFooter.style.display = lang === 'de' ? '' : 'none';
         if (document.getElementById('lbl-daylength-title')) document.getElementById('lbl-daylength-title').innerText = translations.box2Title[lang];
         if (document.getElementById('lbl-box3-title')) document.getElementById('lbl-box3-title').innerText = translations.box3Title[lang];
+        const livemapInput = document.getElementById('livemap-url-input');
+        if (livemapInput) {
+            livemapInput.placeholder = translations.livemapPlaceholder[lang];
+            if (livemapInput.nextElementSibling) livemapInput.nextElementSibling.title = translations.livemapOpenTitle[lang];
+        }
         if (document.getElementById('lbl-box5-title')) document.getElementById('lbl-box5-title').innerText = translations.box5Title[lang];
         if (document.getElementById('main-save-btn')) document.getElementById('main-save-btn').innerText = translations.saveBtn[lang];
-        if (document.getElementById('custom-name-label')) document.getElementById('custom-name-label').innerText = translations.customNameLabel[lang];
-        updateAudioToggleButton();
-        updateTutorialText();
         
         if (document.getElementById('th-crop')) document.getElementById('th-crop').innerText = translations.thCrop[lang];
-        if (document.getElementById('th-name')) document.getElementById('th-name').innerText = translations.thName[lang];
         if (document.getElementById('th-planted-day')) document.getElementById('th-planted-day').innerText = translations.thPlantedDay[lang];
         if (document.getElementById('th-action')) document.getElementById('th-action').innerText = translations.thAction[lang];
         
@@ -609,7 +494,6 @@
             localStorage.setItem('lif_cal_daylength', currentDaylength);
             updateDaylengthLabel();
             recalculateTimes();
-            renderTable();
         }
     }
 
@@ -635,62 +519,79 @@
         }
     }
 
-    function saveShiftedPlantTime() {
-        const input = document.getElementById('shifted-planting-time');
-        if (!input) return;
-        if (input.value) localStorage.setItem('lif_cal_shifted_plant_time', input.value);
-        else localStorage.removeItem('lif_cal_shifted_plant_time');
-    }
-
-    function openShiftedPlantPicker() {
-        const input = document.getElementById('shifted-planting-time');
-        if (!input) return;
-        if (typeof input.showPicker === 'function') input.showPicker();
-        else input.focus();
-    }
-
-    function getPlantingTimestamp() {
-        const shiftedValue = document.getElementById('shifted-planting-time')?.value;
-        if (shiftedValue) {
-            const shiftedTimestamp = new Date(shiftedValue).getTime();
-            if (Number.isFinite(shiftedTimestamp)) return shiftedTimestamp;
-        }
-        return Date.now();
-    }
-
-    function loadShiftedPlantTime() {
-        const input = document.getElementById('shifted-planting-time');
-        const savedValue = localStorage.getItem('lif_cal_shifted_plant_time');
-        if (input && savedValue) input.value = savedValue;
-    }
-
     function getCurrentIngameMinutes() {
-        const now = new Date();
-        // Kontinuierliche Zeit seit Epoche in realen Minuten (kein Mitternachts-Sprung mehr!)
-        const totalRealMinutes = now.getTime() / (1000 * 60);
-        const dayLengthMinutes = currentDaylength * 60;
-
-        let currentBlockMinutes = totalRealMinutes % dayLengthMinutes;
-        if (currentBlockMinutes < 0) currentBlockMinutes += dayLengthMinutes;
-
-        const dayProgress = currentBlockMinutes / dayLengthMinutes;
-        let totalGameMinutes = (dayProgress * 1440 + manualGameMinutesOffset) % 1440;
-        if (totalGameMinutes < 0) totalGameMinutes += 1440;
-        return totalGameMinutes;
+        return getLiFServerTime().totalGameMinutes;
     }
+
+    const LIF_EPOCH_UTC = 1404172800000;
+    const LIF_MONTHS_365 = new Array(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31);
+    const LIF_MONTHS_366 = new Array(31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31);
+
+    function checkLeapByYear(y) {
+        return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+    }
+
+    function getLiFServerTime() {
+        let year, month, day, hour, minute, second;
+
+        if (currentDaylength === 24) {
+            const now = new Date();
+            year = now.getFullYear() - 1000;
+            month = now.getMonth() + 1;
+            day = now.getDate();
+            hour = now.getHours();
+            minute = now.getMinutes();
+            second = now.getSeconds();
+        } else {
+            const factor = 24 / currentDaylength;
+            const elapsedMs = (Date.now() - LIF_EPOCH_UTC) * factor + (12 * 3600 * 1000);
+            const d = new Date(LIF_EPOCH_UTC + elapsedMs);
+            year = d.getUTCFullYear() - 1000;
+            month = d.getUTCMonth() + 1;
+            day = d.getUTCDate();
+            hour = d.getUTCHours();
+            minute = d.getUTCMinutes();
+            second = d.getUTCSeconds();
+        }
+
+        const leap = checkLeapByYear(year);
+        const mArr = leap ? LIF_MONTHS_366 : LIF_MONTHS_365;
+        let dayOfYear = day - 1;
+        for (let m = 0; m < month - 1; m++) {
+            dayOfYear += mArr[m];
+        }
+
+        const totalGameMinutes = (hour * 60) + minute + (second / 60);
+        return { year, month, day, dayOfYear, isLeap: leap, hour, minute, second, totalGameMinutes };
+    }
+
+    let lastMarkedTodayIdx = -1;
 
     function updateClocksAndIngame() {
         updateRealtimeClock();
-        const totalGameMinutes = getCurrentIngameMinutes();
-
-        let currentIngameHour = Math.floor(totalGameMinutes / 60);
-        let currentIngameMinute = Math.floor(totalGameMinutes % 60);
-        let currentIngameSecond = Math.floor((totalGameMinutes * 60) % 60);
-        
+        const st = getLiFServerTime();
         const f = (num) => String(num).padStart(2, '0');
+
+        if (isLeapYear !== st.isLeap) {
+            isLeapYear = st.isLeap;
+            lastMarkedTodayIdx = -1;
+            generateCalendar();
+        }
+
         const ingameClockEl = document.getElementById('live-ingametime');
         if (ingameClockEl) {
-            ingameClockEl.innerText = `${f(currentIngameHour)}:${f(currentIngameMinute)}:${f(currentIngameSecond)}`;
+            const leapTag = st.isLeap ? ` (${translations.leapBtn[currentLang]})` : "";
+            ingameClockEl.innerText = `${f(st.day)}.${f(st.month)}.${st.year}${leapTag} ${f(st.hour)}:${f(st.minute)}:${f(st.second)}`;
+        }
+
+        if (lastMarkedTodayIdx !== st.dayOfYear) {
+            if (lastMarkedTodayIdx !== -1) {
+                const oldEl = document.getElementById('day-idx-' + lastMarkedTodayIdx);
+                if (oldEl) oldEl.style.outline = "";
+            }
+            const todayEl = document.getElementById('day-idx-' + st.dayOfYear);
+            if (todayEl) todayEl.style.outline = "2px dashed #cca464";
+            lastMarkedTodayIdx = st.dayOfYear;
         }
     }
 
@@ -711,8 +612,7 @@
             idx: dayIndex, 
             day: dayNumInMonth, 
             monthConfig: currentMonthConfig, 
-            plantedAtGameMinutes: getCurrentIngameMinutes(),
-            plantedAtTimestamp: Date.now()
+            plantedAtGameMinutes: getCurrentIngameMinutes() 
         };
         localStorage.setItem('lif_cal_planted_day', dayIndex);
 
@@ -732,27 +632,22 @@
     }
 
     function calculatePhases(startIdx) {
-        // Pflanzen wachsen in Wetterphasen, nicht pro Tag-Nacht-Wechsel.
-        // Der Wetterzustand am Pflanztag ist nur der Startzustand; erst jeder
-        // spätere Wechsel zwischen Sonne und Regen schließt eine volle Phase ab.
-        let weatherChangeCount = 0;
-        let lastGrowthWeather = "";
+        let wwCount = 0; let lastValidWeather = "";
         let ww8 = -1, ww9 = -1, ww10 = -1, ww11 = -1;
         const totalDays = isLeapYear ? 366 : 365;
 
         for (let i = 0; i < totalDays * 2; i++) {
             let checkIdx = (startIdx + i) % totalDays;
             let curWeather = activeWeatherArray[checkIdx];
-            // Bewölkung und Schnee ändern die Wachstumsrichtung nicht.
             if (curWeather === "S" || curWeather === "R") {
-                if (lastGrowthWeather !== "" && lastGrowthWeather !== curWeather) {
-                    weatherChangeCount++;
-                    if (weatherChangeCount === 8)  ww8 = checkIdx;
-                    if (weatherChangeCount === 9)  ww9 = checkIdx;
-                    if (weatherChangeCount === 10) ww10 = checkIdx;
-                    if (weatherChangeCount === 11) { ww11 = checkIdx; break; }
+                if (lastValidWeather !== "" && lastValidWeather !== curWeather) {
+                    wwCount++;
+                    if (wwCount === 8)  ww8 = checkIdx;
+                    if (wwCount === 9)  ww9 = checkIdx;
+                    if (wwCount === 10) ww10 = checkIdx;
+                    if (wwCount === 11) { ww11 = checkIdx; break; }
                 }
-                lastGrowthWeather = curWeather;
+                lastValidWeather = curWeather;
             }
         }
         return { ww8, ww9, ww10, ww11 };
@@ -769,10 +664,20 @@
         if(w11 !== -1) document.getElementById('day-idx-' + w11)?.classList.add('harvest-dead');
     }
 
-    function getPhaseString(targetGlobalIdx, isDead = false, growthPhaseCount = 8, plantedAtTimestamp = null, plantingPlan = selectedGlobalIndex, serverDayLength = currentDaylength) {
-        if (targetGlobalIdx === -1 || !plantingPlan) return "N/A";
-        
-        // 1. Zielmonat & Tag im Spiel ermitteln
+    function getPhaseString(targetGlobalIdx, isDead = false) {
+        if (targetGlobalIdx === -1 || selectedGlobalIndex === null) return "N/A";
+        const totalDays = isLeapYear ? 366 : 365;
+        const st = getLiFServerTime();
+
+        // 1. Ingame-Tagesdifferenz ab dem gewählten Aussaat-Tag
+        let ingameDaysDiff = targetGlobalIdx - selectedGlobalIndex.idx;
+        if (ingameDaysDiff < 0) ingameDaysDiff += totalDays;
+
+        // Abstand zwischen heute (Serverzeit) und dem Aussaat-Tag berücksichtigen
+        let daysFromTodayToPlant = selectedGlobalIndex.idx - st.dayOfYear;
+        if (daysFromTodayToPlant < -180) daysFromTodayToPlant += totalDays;
+
+        // 2. Zielmonat & Tag im Spiel ermitteln
         let runningDays = 0;
         let targetMonthConfig = null;
         for (let m of monthsConfig) {
@@ -785,33 +690,33 @@
         const targetDayNum = targetGlobalIdx - runningDays + 1;
         const targetMonthName = targetMonthConfig ? targetMonthConfig[currentLang] : "";
 
-        // Echtzeit bleibt vom Ingame-Kalenderdatum getrennt.
-        // Jeder gezählte Wetterwechsel entspricht einem Ingame-Tag.
-        // Für diesen Plan gilt die beim Speichern eingestellte Server-Tageslänge.
-        const plantingTimestamp = plantedAtTimestamp
-            ?? plantingPlan.plantedAtTimestamp
-            ?? Date.now();
-        const realTargetDate = new Date(
-            plantingTimestamp
-            + growthPhaseCount * serverDayLength * 60 * 60 * 1000
-        );
-        
+        // 3. Verbleibende Spielminuten bis 00:00 Ingame des Zieltags
+        const totalTargetDaysFromNow = daysFromTodayToPlant + ingameDaysDiff;
+        const totalGameMinutesRemaining = (totalTargetDaysFromNow * 1440) - st.totalGameMinutes;
+
+        // 4. Umrechnung in echte PC-Minuten + 5 Minuten Server-Check-Puffer
+        const serverCheckBufferMin = 5;
+        const realMinutesRemaining = (totalGameMinutesRemaining * (currentDaylength / 24)) + serverCheckBufferMin;
+        const realTargetDate = new Date(Date.now() + (realMinutesRemaining * 60 * 1000));
+
         const weekday = realTargetDate.toLocaleDateString(currentLang, { weekday: 'short' });
         let dateStr = realTargetDate.toLocaleDateString(currentLang, { day: '2-digit', month: '2-digit' });
         if (!dateStr.endsWith('.')) dateStr += '.';
         const timeStr = realTargetDate.toLocaleTimeString(currentLang, { hour: '2-digit', minute: '2-digit' });
-        
+
         const targetWeather = activeWeatherArray[targetGlobalIdx];
         const icon = isDead ? "💀" : (weatherIcons[targetWeather] || "");
         const regio = (!isDead && targetWeather === "S") ? translations.regioBonus[currentLang] : "";
-        
+        const ingameColor = isDead ? "#ff4757" : "#2ecc71";
+
         return `
-            <div><strong>${translations.ingamePrefix[currentLang]} ${targetDayNum}. ${targetMonthName} ${icon}${regio}</strong></div>
-            <div class="sub-ingame-date">(${translations.realTimePrefix[currentLang]} ${weekday}. ${dateStr} ${timeStr})</div>
+            <div style="color: #cca464;"><strong>${weekday}. ${dateStr} ${timeStr}</strong></div>
+            <div class="sub-ingame-date" style="color: ${ingameColor};">(Ingame: ${targetDayNum}. ${targetMonthName} ${icon}${regio})</div>
         `;
     }
 
     function checkSaveButtonState() {
+
         const btn = document.getElementById('main-save-btn');
         if (btn) btn.disabled = !(selectedGlobalIndex !== null && selectedSeed !== "");
     }
@@ -828,12 +733,10 @@
         }
         const realDayInMonth = selectedGlobalIndex.idx - runningDays + 1;
         
-        const plantingTimestamp = getPlantingTimestamp();
-        const plantingTime = new Date(plantingTimestamp);
-        const aussaatEchtzeit = `${plantingTime.toLocaleDateString(currentLang, {day:'2-digit', month:'2-digit', year:'numeric'})} ${plantingTime.toLocaleTimeString(currentLang, {hour:'2-digit', minute:'2-digit'})}`;
+        const now = new Date();
+        const aussaatEchtzeit = `${now.toLocaleDateString(currentLang, {day:'2-digit', month:'2-digit'})} ${now.toLocaleTimeString(currentLang, {hour:'2-digit', minute:'2-digit'})}`;
 
         let calc = calculatePhases(selectedGlobalIndex.idx);
-        const plantingPlan = { ...selectedGlobalIndex, plantedAtTimestamp: plantingTimestamp };
         const plan = {
             id: Date.now(), 
             crop: selectedSeed, 
@@ -841,14 +744,10 @@
             plantDayNum: realDayInMonth, 
             plantedMonthId: selectedGlobalIndex.monthConfig.id,
             plantedRealtimeText: aussaatEchtzeit,
-            plantedAtTimestamp: plantingTimestamp,
-            customName: document.getElementById('custom-name-input')?.value.trim() || '',
-            alertedHarvestPhases: [],
-            serverDayLength: currentDaylength,
-            h8Text: getPhaseString(calc.ww8, false, 8, plantingTimestamp, plantingPlan, currentDaylength), 
-            h9Text: getPhaseString(calc.ww9, false, 9, plantingTimestamp, plantingPlan, currentDaylength), 
-            h10Text: getPhaseString(calc.ww10, false, 10, plantingTimestamp, plantingPlan, currentDaylength), 
-            deadText: getPhaseString(calc.ww11, true, 11, plantingTimestamp, plantingPlan, currentDaylength)
+            h8Text: getPhaseString(calc.ww8), 
+            h9Text: getPhaseString(calc.ww9), 
+            h10Text: getPhaseString(calc.ww10), 
+            deadText: getPhaseString(calc.ww11, true)
         };
 
         savedPlans.push(plan);
@@ -883,13 +782,7 @@
             runningDays += m.days;
         }
 
-        selectedGlobalIndex = {
-            idx: plan.globalIdx,
-            day: plan.plantDayNum,
-            monthConfig: foundConfig,
-            plantedAtGameMinutes: getCurrentIngameMinutes(),
-            plantedAtTimestamp: Date.now()
-        };
+        selectedGlobalIndex = { idx: plan.globalIdx, day: plan.plantDayNum, monthConfig: foundConfig };
         localStorage.setItem('lif_cal_planted_day', plan.globalIdx);
 
         clearAllCalendarHighlights();
@@ -908,7 +801,7 @@
         tbody.innerHTML = "";
 
         if(savedPlans.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#665444; font-style:italic; padding:15px;">${translations.noEntries[currentLang]}</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#665444; font-style:italic; padding:15px;">${translations.noEntries[currentLang]}</td></tr>`;
             return;
         }
 
@@ -916,113 +809,26 @@
             const tr = document.createElement('tr');
             if (activeViewId === p.id) tr.className = 'active-row';
             tr.onclick = () => loadPlanToView(p.id);
-
-            const phaseDates = calculatePhases(p.globalIdx);
-            const plantTimestamp = p.plantedAtTimestamp ?? Date.now();
-            const plantingMonthConfig = monthsConfig.find(m => m.id === p.plantedMonthId);
-            const plantingPlan = { idx: p.globalIdx, day: p.plantDayNum, monthConfig: plantingMonthConfig };
             
             const currentMonthConfig = monthsConfig.find(m => m.id === p.plantedMonthId);
             const monthName = currentMonthConfig ? currentMonthConfig[currentLang] : "";
             const displayDayLabel = `${p.plantDayNum}. ${monthName}`;
-            const plantedAt = new Date(p.plantedAtTimestamp ?? Date.now());
-            const plantRealtimeText = `${plantedAt.toLocaleDateString(currentLang, { day: '2-digit', month: '2-digit', year: 'numeric' })} ${plantedAt.toLocaleTimeString(currentLang, { hour: '2-digit', minute: '2-digit' })}`;
-
-            const cropName = translations.crops[p.crop][currentLang];
-            const customName = (p.customName || '').trim();
-            const cropCell = cropName;
-            if ([8, 9, 10].some(phase => getHarvestTimestamp(p, phase) <= Date.now())) tr.classList.add('harvest-time-reached');
+            const realtimePlantText = p.plantedRealtimeText || "-";
 
             tr.innerHTML = `
-                <td style="font-weight:bold; color:#cca464;">${cropCell}</td>
-                <td style="font-weight:bold; color:#e2d1b7;">${escapeHtml(customName)}</td>
-                <td style="color:#3498db; font-weight:bold;">${displayDayLabel}<div class="sub-ingame-date">(${translations.realTimePrefix[currentLang]} ${plantRealtimeText})</div></td>
-                <td style="color:#2ecc71;">${getPhaseString(phaseDates.ww8, false, 8, plantTimestamp, plantingPlan, p.serverDayLength ?? currentDaylength)}</td>
-                <td style="color:#2ecc71;">${getPhaseString(phaseDates.ww9, false, 9, plantTimestamp, plantingPlan, p.serverDayLength ?? currentDaylength)}</td>
-                <td style="color:#2ecc71;">${getPhaseString(phaseDates.ww10, false, 10, plantTimestamp, plantingPlan, p.serverDayLength ?? currentDaylength)}</td>
-                <td style="color:#ff4757;">${getPhaseString(phaseDates.ww11, true, 11, plantTimestamp, plantingPlan, p.serverDayLength ?? currentDaylength)}</td>
+                <td style="font-weight:bold; color:#cca464;">${translations.crops[p.crop][currentLang]}</td>
+                <td>
+                    <div style="color:#cca464;"><strong>${realtimePlantText}</strong></div>
+                    <div class="sub-ingame-date" style="color:#3498db;">(Ingame: ${displayDayLabel})</div>
+                </td>
+                <td>${p.h8Text}</td>
+                <td>${p.h9Text}</td>
+                <td>${p.h10Text}</td>
+                <td>${p.deadText}</td>
                 <td style="text-align:center;"><button class="delete-x-btn" onclick="deletePlan(${p.id}, event)">❌</button></td>
             `;
             tbody.appendChild(tr);
         });
-    }
-
-    function escapeHtml(value) {
-        return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-    }
-
-    function getHarvestTimestamp(plan, phase) {
-        const plantedAt = Number(plan.plantedAtTimestamp);
-        const dayLength = Number(plan.serverDayLength ?? currentDaylength);
-        if (!Number.isFinite(plantedAt) || !Number.isFinite(dayLength)) return Infinity;
-        return plantedAt + phase * dayLength * 60 * 60 * 1000;
-    }
-
-    function updateAudioToggleButton() {
-        const button = document.getElementById('audio-toggle-btn'); if (!button) return;
-        const label = soundEnabled ? translations.audioOnLabel[currentLang] : translations.audioOffLabel[currentLang];
-        button.innerHTML = soundEnabled ? '&#128266;' : '&#128263;'; button.removeAttribute('title'); button.dataset.tooltip = translations.audioTooltip[currentLang]; button.setAttribute('aria-label', `${label}. ${translations.audioTooltip[currentLang]}`);
-        button.classList.toggle('enabled', soundEnabled); button.setAttribute('aria-pressed', String(soundEnabled));
-    }
-
-    function updateTutorialText() {
-        const t = translations.tutorial;
-        const fields = {
-            'tutorial-title': t.title, 'tutorial-seed-title': t.seedTitle, 'tutorial-seed-text': t.seedText,
-            'tutorial-shift-title': t.shiftTitle, 'tutorial-shift-text': t.shiftText,
-            'tutorial-daylength-title': t.daylengthTitle, 'tutorial-daylength-text': t.daylengthText,
-            'tutorial-calendar-title': t.calendarTitle, 'tutorial-calendar-text': t.calendarText,
-            'tutorial-close-button': t.close, 'tutorial-button': t.title
-        };
-        Object.entries(fields).forEach(([id, translationsForElement]) => {
-            const element = document.getElementById(id);
-            if (element) element.textContent = translationsForElement[currentLang];
-        });
-        const closeX = document.querySelector('.tutorial-close-x');
-        if (closeX) closeX.setAttribute('aria-label', t.close[currentLang]);
-    }
-
-    function openTutorial() {
-        updateTutorialText();
-        const overlay = document.getElementById('tutorial-overlay');
-        if (!overlay) return;
-        overlay.hidden = false;
-        document.getElementById('tutorial-close-button')?.focus();
-    }
-
-    function closeTutorial() {
-        const overlay = document.getElementById('tutorial-overlay');
-        if (overlay) overlay.hidden = true;
-    }
-
-    function closeTutorialFromBackdrop(event) {
-        if (event.target.id === 'tutorial-overlay') closeTutorial();
-    }
-
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') closeTutorial();
-    });
-
-    function toggleHarvestSound() {
-        soundEnabled = !soundEnabled; localStorage.setItem('lif_cal_sound_enabled', String(soundEnabled));
-        if (soundEnabled) { const C = window.AudioContext || window.webkitAudioContext; if (C) { harvestAudioContext ||= new C(); if (harvestAudioContext.state === 'suspended') harvestAudioContext.resume(); } }
-        updateAudioToggleButton();
-    }
-
-    function playHarvestAlertTone() {
-        const C = window.AudioContext || window.webkitAudioContext; if (!C || !soundEnabled) return;
-        harvestAudioContext ||= new C(); if (harvestAudioContext.state === 'suspended') harvestAudioContext.resume();
-        const o=harvestAudioContext.createOscillator(), g=harvestAudioContext.createGain(); o.type='sine'; o.frequency.value=880;
-        g.gain.setValueAtTime(0.0001,harvestAudioContext.currentTime); g.gain.exponentialRampToValueAtTime(0.18,harvestAudioContext.currentTime+0.02); g.gain.exponentialRampToValueAtTime(0.0001,harvestAudioContext.currentTime+0.35);
-        o.connect(g); g.connect(harvestAudioContext.destination); o.start(); o.stop(harvestAudioContext.currentTime+0.36);
-    }
-
-    function checkHarvestAlerts() {
-        const now=Date.now(); let changed=false, shouldSound=false;
-        savedPlans.forEach(plan=>{ if(!Array.isArray(plan.alertedHarvestPhases)) plan.alertedHarvestPhases=[]; [8,9,10].forEach(phase=>{
-            const target=getHarvestTimestamp(plan,phase); if(target<=now && !plan.alertedHarvestPhases.includes(phase)){ if(target>lastHarvestAlertCheck && soundEnabled) shouldSound=true; plan.alertedHarvestPhases.push(phase); changed=true; }
-        }); });
-        lastHarvestAlertCheck=now; if(changed){localStorage.setItem('lif_cal_saved_plans',JSON.stringify(savedPlans));renderTable();} if(shouldSound) playHarvestAlertTone();
     }
 
     function toggleLeapYear() {
@@ -1105,81 +911,41 @@
         }
     }
 
-    function initTimeDropdowns() {
-        const hourSelect = document.getElementById('sync-hour');
-        const minSelect = document.getElementById('sync-minute');
-        if (!hourSelect || !minSelect) return;
-
-        hourSelect.innerHTML = "";
-        minSelect.innerHTML = "";
-
-        for (let h = 0; h < 24; h++) {
-            const opt = document.createElement('option');
-            opt.value = h;
-            opt.textContent = String(h).padStart(2, '0');
-            hourSelect.appendChild(opt);
-        }
-
-        for (let m = 0; m < 60; m++) {
-            const opt = document.createElement('option');
-            opt.value = m;
-            opt.textContent = String(m).padStart(2, '0');
-            minSelect.appendChild(opt);
-        }
-
-        updateClocksAndIngame();
-
-        const currentClockText = document.getElementById('live-ingametime').innerText;
-        if (currentClockText && currentClockText !== "-") {
-            const parts = currentClockText.split(':');
-            hourSelect.value = parseInt(parts[0]) || 0;
-            minSelect.value = parseInt(parts[1]) || 0;
-        }
+    function initLivemapField() {
+        const urlInput = document.getElementById('livemap-url-input');
+        if (!urlInput) return;
+        urlInput.value = localStorage.getItem('lif_cal_livemap_url') || '';
+        urlInput.addEventListener('input', () => {
+            localStorage.setItem('lif_cal_livemap_url', urlInput.value.trim());
+        });
     }
 
-    function syncWithDropdowns() {
-        const hourSelect = document.getElementById('sync-hour');
-        const minSelect = document.getElementById('sync-minute');
-        if (!hourSelect || !minSelect) return;
-
-        const targetHour = parseInt(hourSelect.value) || 0;
-        const targetMin = parseInt(minSelect.value) || 0;
-        const totalTargetGameMinutes = (targetHour * 60) + targetMin;
-
-        const now = new Date();
-        const totalRealMinutes = now.getTime() / (1000 * 60);
-        const dayLengthMinutes = currentDaylength * 60;
-
-        let currentBlockMinutes = totalRealMinutes % dayLengthMinutes;
-        if (currentBlockMinutes < 0) currentBlockMinutes += dayLengthMinutes;
-
-        const dayProgress = currentBlockMinutes / dayLengthMinutes;
-        const pureGameMinutes = dayProgress * 1440;
-
-        let neededOffset = totalTargetGameMinutes - pureGameMinutes;
-        neededOffset = neededOffset % 1440;
-        if (neededOffset < 0) neededOffset += 1440;
-
-        manualGameMinutesOffset = neededOffset;
-        localStorage.setItem('lif_cal_game_minutes_offset', manualGameMinutesOffset);
-
-        updateClocksAndIngame();
-        recalculateTimes();
+    function openLivemapUrl() {
+        const urlInput = document.getElementById('livemap-url-input');
+        const url = urlInput ? urlInput.value.trim() : '';
+        if (url) {
+            window.open(url.startsWith('http') ? url : 'https://' + url, '_blank');
+        } else {
+            alert(translations.livemapEmptyAlert[currentLang]);
+        }
     }
 
     window.onload = () => {
-        loadShiftedPlantTime();
         updateLeapButtonVisuals();
         generateCalendar();
+        initLivemapField();
         updateClocksAndIngame();
-        initTimeDropdowns();
-        updateAudioToggleButton();
+
+        if (localStorage.getItem('lif_cal_planted_day') === null) {
+            const todayIdx = getLiFServerTime().dayOfYear;
+            const todayEl = document.getElementById('day-idx-' + todayIdx);
+            if (todayEl) handleDayClick(todayEl, todayIdx);
+        }
+
         setInterval(() => {
             updateClocksAndIngame();
-            checkHarvestAlerts();
         }, 1000);
     };
 </script>
-<footer id="site-footer" class="site-footer" style="display: none;">Powered By Schröder IT Systeme: <a href="https://sit-systeme.de" target="_blank" rel="noopener noreferrer">https://sit-systeme.de</a></footer>
 </body>
 </html>
